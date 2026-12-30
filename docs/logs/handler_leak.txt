@@ -1,0 +1,86 @@
+====================================
+HEAP ANALYSIS RESULT
+====================================
+1 APPLICATION LEAKS
+
+References underlined with "~~~" are likely causes.
+Learn more at https://squ.re/leaks.
+
+256577 bytes retained by leaking objects
+Signature: dea196ce9a6a870b7e502b499d5cb6d6c56f6185
+┬───
+│ GC Root: System class
+│
+├─ android.app.ActivityThread class
+│    Leaking: NO (MessageQueue↓ is not leaking and a class is never leaking)
+│    ↓ static ActivityThread.sMainThreadHandler
+├─ android.app.ActivityThread$H instance
+│    Leaking: NO (MessageQueue↓ is not leaking)
+│    ↓ Handler.mQueue
+├─ android.os.MessageQueue instance
+│    Leaking: NO (MessageQueue#mQuitting is false)
+│    HandlerThread: "main"
+│    ↓ MessageQueue[0]
+│                  ~~~
+├─ android.os.Message instance
+│    Leaking: UNKNOWN
+│    Retaining 256.7 kB in 2285 objects
+│    Message.what = 0
+│    Message.when = 13845660 (48691 ms after heap dump)
+│    Message.obj = null
+│    Message.callback = instance @337825560 of com.example.leakcanary_demo.HandlerLeakActivity$$ExternalSyntheticLambda1
+│    Message.target = instance @337825528 of android.os.Handler
+│    ↓ Message.callback
+│              ~~~~~~~~
+├─ com.example.leakcanary_demo.HandlerLeakActivity$$ExternalSyntheticLambda1 instance
+│    Leaking: UNKNOWN
+│    Retaining 256.6 kB in 2283 objects
+│    f$0 instance of com.example.leakcanary_demo.HandlerLeakActivity with mDestroyed = true
+│    ↓ HandlerLeakActivity$$ExternalSyntheticLambda1.f$0
+│                                                    ~~~
+╰→ com.example.leakcanary_demo.HandlerLeakActivity instance
+     Leaking: YES (ObjectWatcher was watching this because com.example.leakcanary_demo.HandlerLeakActivity received
+     Activity#onDestroy() callback and Activity#mDestroyed is true)
+     Retaining 256.6 kB in 2282 objects
+     key = 53881b6c-dd02-4d44-be6e-7260c1bf2e1c
+     watchDurationMillis = 6334
+     retainedDurationMillis = 1331
+     mApplication instance of android.app.Application
+     mBase instance of androidx.appcompat.view.ContextThemeWrapper
+====================================
+0 LIBRARY LEAKS
+
+A Library Leak is a leak caused by a known bug in 3rd party code that you do not have control over.
+See https://square.github.io/leakcanary/fundamentals-how-leakcanary-works/#4-categorizing-leaks
+====================================
+0 UNREACHABLE OBJECTS
+
+An unreachable object is still in memory but LeakCanary could not find a strong reference path
+from GC roots.
+====================================
+METADATA
+
+Please include this in bug reports and Stack Overflow questions.
+
+Build.VERSION.SDK_INT: 35
+Build.MANUFACTURER: Google
+LeakCanary version: 2.14
+App process name: com.example.leakcanary_demo
+Class count: 29477
+Instance count: 222792
+Primitive array count: 161211
+Object array count: 31556
+Thread count: 20
+Heap total bytes: 28814160
+Bitmap count: 2
+Bitmap total bytes: 173630
+Large bitmap count: 0
+Large bitmap total bytes: 0
+Stats: LruCache[maxSize=3000,hits=118291,misses=209373,hitRate=36%]
+RandomAccess[bytes=10413781,reads=209373,travel=66877289180,range=35630344,size=44466304]
+Heap dump reason: 4 retained objects, app is not visible
+Analysis duration: 4978 ms
+Heap dump file path: /storage/emulated/0/Download/leakcanary-com.example.leakcanary_demo/2026-12-14_17-58-31_266.hprof
+Heap dump timestamp: 1797267518790
+Heap dump duration: 1148 ms
+====================================

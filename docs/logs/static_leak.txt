@@ -1,0 +1,74 @@
+====================================
+HEAP ANALYSIS RESULT
+====================================
+1 APPLICATION LEAKS
+
+References underlined with "~~~" are likely causes.
+Learn more at https://squ.re/leaks.
+
+256566 bytes retained by leaking objects
+Signature: c84d6d98abae649a9b5b45fcaf03ffb0dffec62f
+┬───
+│ GC Root: Thread object
+│
+├─ android.os.HandlerThread instance
+│    Leaking: NO (PathClassLoader↓ is not leaking)
+│    Thread name: 'LeakCanary-Heap-Dump'
+│    ↓ Thread.contextClassLoader
+├─ dalvik.system.PathClassLoader instance
+│    Leaking: NO (LeakHolder↓ is not leaking and A ClassLoader is never leaking)
+│    ↓ ClassLoader.runtimeInternalObjects
+├─ java.lang.Object[] array
+│    Leaking: NO (LeakHolder↓ is not leaking)
+│    ↓ Object[1967]
+├─ com.example.leakcanary_demo.LeakHolder class
+│    Leaking: NO (a class is never leaking)
+│    ↓ static LeakHolder.activity
+│                        ~~~~~~~~
+╰→ com.example.leakcanary_demo.StaticLeakActivity instance
+     Leaking: YES (ObjectWatcher was watching this because com.example.leakcanary_demo.StaticLeakActivity received
+     Activity#onDestroy() callback and Activity#mDestroyed is true)
+     Retaining 256.6 kB in 2282 objects
+     key = 3c0863de-14ba-4402-8857-df4022e72787
+     watchDurationMillis = 6670
+     retainedDurationMillis = 1668
+     mApplication instance of android.app.Application
+     mBase instance of androidx.appcompat.view.ContextThemeWrapper
+====================================
+0 LIBRARY LEAKS
+
+A Library Leak is a leak caused by a known bug in 3rd party code that you do not have control over.
+See https://square.github.io/leakcanary/fundamentals-how-leakcanary-works/#4-categorizing-leaks
+====================================
+0 UNREACHABLE OBJECTS
+
+An unreachable object is still in memory but LeakCanary could not find a strong reference path
+from GC roots.
+====================================
+METADATA
+
+Please include this in bug reports and Stack Overflow questions.
+
+Build.VERSION.SDK_INT: 35
+Build.MANUFACTURER: Google
+LeakCanary version: 2.14
+App process name: com.example.leakcanary_demo
+Class count: 29476
+Instance count: 223280
+Primitive array count: 161117
+Object array count: 31584
+Thread count: 20
+Heap total bytes: 28826324
+Bitmap count: 2
+Bitmap total bytes: 173630
+Large bitmap count: 0
+Large bitmap total bytes: 0
+Count of retained yet cleared: 1 KeyedWeakReference instances
+Stats: LruCache[maxSize=3000,hits=118322,misses=209397,hitRate=36%]
+RandomAccess[bytes=10414112,reads=209397,travel=67042541671,range=35645003,size=44485276]
+Heap dump reason: 4 retained objects, app is not visible
+Analysis duration: 5624 ms
+Heap dump file path: /storage/emulated/0/Download/leakcanary-com.example.leakcanary_demo/2026-12-14_17-55-54_523.hprof
+Heap dump timestamp: 1797267363200
+Heap dump duration: 1709 ms
+====================================

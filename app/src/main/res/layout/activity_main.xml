@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MainActivity">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_begin="@dimen/screen_edge" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_end="@dimen/screen_edge" />
+
+    <TextView
+        android:id="@+id/textOverline"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_large"
+        android:text="@string/main_overline"
+        android:textAllCaps="true"
+        android:textAppearance="?attr/textAppearanceLabelLarge"
+        android:textColor="?attr/colorPrimary"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/textMainTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_tiny"
+        android:layout_marginBottom="@dimen/space_small"
+        android:text="@string/main_title"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/textOverline" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardStatic"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_medium"
+        android:background="@drawable/bg_rounded"
+        android:backgroundTint="?attr/colorSurfaceContainer"
+        android:padding="@dimen/card_padding"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/textMainTitle">
+
+        <TextView
+            android:id="@+id/textBadgeStatic"
+            android:layout_width="@dimen/badge_size"
+            android:layout_height="@dimen/badge_size"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="?attr/colorPrimaryContainer"
+            android:gravity="center"
+            android:text="@string/number_1"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textStaticTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:text="@string/static_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintBottom_toBottomOf="@id/textBadgeStatic"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/textBadgeStatic"
+            app:layout_constraintTop_toTopOf="@id/textBadgeStatic" />
+
+        <TextView
+            android:id="@+id/textStaticCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:fontFamily="monospace"
+            android:text="@string/static_code"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_code"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/textStaticTitle"
+            app:layout_constraintTop_toBottomOf="@id/textBadgeStatic" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonStaticLeak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_tiny"
+            android:backgroundTint="?attr/colorError"
+            android:text="@string/button_leak"
+            android:textColor="?attr/colorOnError"
+            app:layout_constraintEnd_toStartOf="@id/buttonStaticFixed"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textStaticCode" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonStaticFixed"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_tiny"
+            android:text="@string/button_fixed"
+            app:layout_constraintBaseline_toBaselineOf="@id/buttonStaticLeak"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonStaticLeak" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardListener"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_medium"
+        android:background="@drawable/bg_rounded"
+        android:backgroundTint="?attr/colorSurfaceContainer"
+        android:padding="@dimen/card_padding"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/cardStatic">
+
+        <TextView
+            android:id="@+id/textBadgeListener"
+            android:layout_width="@dimen/badge_size"
+            android:layout_height="@dimen/badge_size"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="?attr/colorPrimaryContainer"
+            android:gravity="center"
+            android:text="@string/number_2"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textListenerTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:text="@string/listener_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintBottom_toBottomOf="@id/textBadgeListener"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/textBadgeListener"
+            app:layout_constraintTop_toTopOf="@id/textBadgeListener" />
+
+        <TextView
+            android:id="@+id/textListenerCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:fontFamily="monospace"
+            android:text="@string/listener_code"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_code"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/textListenerTitle"
+            app:layout_constraintTop_toBottomOf="@id/textBadgeListener" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonListenerLeak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_tiny"
+            android:backgroundTint="?attr/colorError"
+            android:text="@string/button_leak"
+            android:textColor="?attr/colorOnError"
+            app:layout_constraintEnd_toStartOf="@id/buttonListenerFixed"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textListenerCode" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonListenerFixed"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_tiny"
+            android:text="@string/button_fixed"
+            app:layout_constraintBaseline_toBaselineOf="@id/buttonListenerLeak"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonListenerLeak" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardHandler"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_medium"
+        android:background="@drawable/bg_rounded"
+        android:backgroundTint="?attr/colorSurfaceContainer"
+        android:padding="@dimen/card_padding"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/cardListener">
+
+        <TextView
+            android:id="@+id/textBadgeHandler"
+            android:layout_width="@dimen/badge_size"
+            android:layout_height="@dimen/badge_size"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="?attr/colorPrimaryContainer"
+            android:gravity="center"
+            android:text="@string/number_3"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textHandlerTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:text="@string/handler_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintBottom_toBottomOf="@id/textBadgeHandler"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/textBadgeHandler"
+            app:layout_constraintTop_toTopOf="@id/textBadgeHandler" />
+
+        <TextView
+            android:id="@+id/textHandlerCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:fontFamily="monospace"
+            android:text="@string/handler_code"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_code"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/textHandlerTitle"
+            app:layout_constraintTop_toBottomOf="@id/textBadgeHandler" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonHandlerLeak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_tiny"
+            android:backgroundTint="?attr/colorError"
+            android:text="@string/button_leak"
+            android:textColor="?attr/colorOnError"
+            app:layout_constraintEnd_toStartOf="@id/buttonHandlerFixed"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textHandlerCode" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonHandlerFixed"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_tiny"
+            android:text="@string/button_fixed"
+            app:layout_constraintBaseline_toBaselineOf="@id/buttonHandlerLeak"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonHandlerLeak" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cardThread"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_medium"
+        android:background="@drawable/bg_rounded"
+        android:backgroundTint="?attr/colorSurfaceContainer"
+        android:padding="@dimen/card_padding"
+        app:layout_constraintEnd_toEndOf="@id/guideEnd"
+        app:layout_constraintStart_toStartOf="@id/guideStart"
+        app:layout_constraintTop_toBottomOf="@id/cardHandler">
+
+        <TextView
+            android:id="@+id/textBadgeThread"
+            android:layout_width="@dimen/badge_size"
+            android:layout_height="@dimen/badge_size"
+            android:background="@drawable/bg_circle"
+            android:backgroundTint="?attr/colorPrimaryContainer"
+            android:gravity="center"
+            android:text="@string/number_4"
+            android:textAppearance="?attr/textAppearanceTitleSmall"
+            android:textColor="?attr/colorOnPrimaryContainer"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/textThreadTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_medium"
+            android:text="@string/thread_title"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            app:layout_constraintBottom_toBottomOf="@id/textBadgeThread"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/textBadgeThread"
+            app:layout_constraintTop_toTopOf="@id/textBadgeThread" />
+
+        <TextView
+            android:id="@+id/textThreadCode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_small"
+            android:fontFamily="monospace"
+            android:text="@string/thread_code"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="@dimen/text_code"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/textThreadTitle"
+            app:layout_constraintTop_toBottomOf="@id/textBadgeThread" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonThreadLeak"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_medium"
+            android:layout_marginEnd="@dimen/space_tiny"
+            android:backgroundTint="?attr/colorError"
+            android:text="@string/button_leak"
+            android:textColor="?attr/colorOnError"
+            app:layout_constraintEnd_toStartOf="@id/buttonThreadFixed"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textThreadCode" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonThreadFixed"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_tiny"
+            android:text="@string/button_fixed"
+            app:layout_constraintBaseline_toBaselineOf="@id/buttonThreadLeak"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/buttonThreadLeak" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

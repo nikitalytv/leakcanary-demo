@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">LeakCanary demo</string>
+    <string name="main_overline">LeakCanary demo</string>
+    <string name="main_title">Uhajanje pomnilnika</string>
+
+    <string name="button_leak">Z uhajanjem</string>
+    <string name="button_fixed">Popravljeno</string>
+    <string name="button_close">Zapri</string>
+
+    <string name="status_leak">Pušča pomnilnik</string>
+    <string name="status_fixed">Popravljeno</string>
+    <string name="label_code">Koda</string>
+
+    <string name="number_1" translatable="false">1</string>
+    <string name="number_2" translatable="false">2</string>
+    <string name="number_3" translatable="false">3</string>
+
+    <string name="static_title">Statična referenca</string>
+    <string name="listener_title">Neodjavljen poslušalec</string>
+    <string name="handler_title">Zakasnjeno opravilo</string>
+
+    <string name="static_code" translatable="false">LeakHolder.activity = this</string>
+    <string name="static_code_fixed" translatable="false">override fun onDestroy() {\n\u0020\u0020\u0020\u0020LeakHolder.activity = null\n}</string>
+    <string name="listener_code" translatable="false">TourRepository.addListener(listener)</string>
+    <string name="listener_code_fixed" translatable="false">override fun onDestroy() {\n\u0020\u0020\u0020\u0020TourRepository.removeListener(listener)\n}</string>
+    <string name="handler_code" translatable="false">handler.postDelayed(task, 60_000)</string>
+    <string name="handler_code_fixed" translatable="false">override fun onDestroy() {\n\u0020\u0020\u0020\u0020handler.removeCallbacks(task)\n}</string>
+
+    <string name="thread_title">Nit v ozadju</string>
+    <string name="thread_code" translatable="false">worker.start()  // dela 60 s</string>
+    <string name="thread_code_fixed" translatable="false">override fun onDestroy() {\n\u0020\u0020\u0020\u0020worker.interrupt()\n}</string>
+    <string name="number_4" translatable="false">4</string>
+
+    <string name="listener_update">Število izletov: %1$d</string>
+    <string name="handler_done">Opravilo se je izvedlo.</string>
+    <string name="thread_done">Nit je končala delo.</string>
+</resources>
